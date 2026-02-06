@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Rose 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #4a1c2b;
+    }
+
+    /* Floating petals */
+    .petal {
+      position: absolute;
+      top: -10%;
+      font-size: 1.5rem;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(120vh) rotate(360deg);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 40px 30px;
+      max-width: 420px;
+      border-radius: 22px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+      text-align: center;
+      animation: fadeIn 2s ease;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      animation: heartbeat 3s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.03); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    h2 {
+      font-weight: normal;
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    .rose {
+      font-size: 3.2rem;
+      margin: 20px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    button {
+      background: #c9184a;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #a4133c;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      animation: fadeIn 1.5s ease;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* Click hearts */
+    .heart {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: pop 1s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2);
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>For My Beautiful Rose 🌹</h1>
+    <h2>Happy Rose Date, My Love</h2>
+
+    <div class="rose">🌹</div>
+
+    <p>
+      This little page is just for you.<br>
+      Because you deserve something soft, sweet,<br>
+      and made with love.
+    </p>
+
+    <button onclick="showMessage()">Click for your note 💌</button>
+
+    <div id="message" class="hidden">
+      <p>
+        From the moment you came into my life,<br>
+        everything felt warmer, brighter, and more real.<br><br>
+
+        Tomorrow isn’t just a date —<br>
+        it’s another memory I get to make with you.<br><br>
+
+        I’m grateful for you.<br>
+        I choose you.<br>
+        Always. ❤️
+      </p>
+    </div>
+
+    <footer>
+      Made with love, just for you
+    </footer>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    // Create floating petals
+    const petals = ["🌸", "🌹", "💮"];
+    for (let i = 0; i < 15; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerText = petals[Math.floor(Math.random() * petals.length)];
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.animationDuration = 8 + Math.random() * 7 + "s";
+      petal.style.fontSize = 14 + Math.random() * 18 + "px";
+      document.body.appendChild(petal);
+    }
+
+    // Click hearts effect
+    document.addEventListener("click", (e) => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    });
+  </script>
+
+</body>
+</html>
